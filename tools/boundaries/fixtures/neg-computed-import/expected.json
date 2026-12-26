@@ -1,0 +1,13 @@
+{
+  "description": "Computed import expressions must be reported, never skipped.",
+  "violations": [
+    {
+      "rule": "unsupported-import",
+      "file": "apps/serve/src/dynamic.ts"
+    },
+    {
+      "rule": "unsupported-import",
+      "file": "apps/serve/src/require.cjs"
+    }
+  ]
+}

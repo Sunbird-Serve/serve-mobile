@@ -1,0 +1,7 @@
+{
+  "description": "Folders named ios, android or dist inside a workspace are still analysed. Only the workspace root generated folders are skipped.",
+  "violations": [
+    { "rule": "app-isolation", "file": "apps/serve/src/dist/b.ts" },
+    { "rule": "app-isolation", "file": "apps/serve/src/platform/ios/a.ts" }
+  ]
+}

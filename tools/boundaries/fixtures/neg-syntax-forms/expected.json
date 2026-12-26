@@ -1,0 +1,29 @@
+{
+  "description": "Every import syntax form is rejected when it targets package internals.",
+  "violations": [
+    {
+      "rule": "deep-import",
+      "file": "apps/serve/src/type-only.ts"
+    },
+    {
+      "rule": "deep-import",
+      "file": "apps/serve/src/reexport.ts"
+    },
+    {
+      "rule": "deep-import",
+      "file": "apps/serve/src/dynamic.ts"
+    },
+    {
+      "rule": "deep-import",
+      "file": "apps/serve/src/require.cjs"
+    },
+    {
+      "rule": "deep-import",
+      "file": "apps/serve/src/import-type.ts"
+    },
+    {
+      "rule": "deep-import",
+      "file": "apps/serve/src/equals.ts"
+    }
+  ]
+}

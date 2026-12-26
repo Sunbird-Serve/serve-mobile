@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "SERVE",
+    "slug": "serve",
+    "scheme": "serve-dev",
+    "version": "0.1.0",
+    "ios": {
+      "bundleIdentifier": "org.sunbird.serve.dev",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "org.sunbird.serve.dev"
+    },
+    "plugins": ["expo-router", "expo-status-bar"]
+  }
+}

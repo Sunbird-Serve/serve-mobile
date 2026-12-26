@@ -1,0 +1,13 @@
+{
+  "description": "api-client depends on auth. Tokens must be injected instead.",
+  "violations": [
+    {
+      "rule": "dependency-direction",
+      "file": "packages/api-client/package.json"
+    },
+    {
+      "rule": "dependency-direction",
+      "file": "packages/api-client/src/index.ts"
+    }
+  ]
+}

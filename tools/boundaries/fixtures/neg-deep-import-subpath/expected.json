@@ -1,0 +1,9 @@
+{
+  "description": "App imports a package subpath.",
+  "violations": [
+    {
+      "rule": "deep-import",
+      "file": "apps/serve/src/a.ts"
+    }
+  ]
+}

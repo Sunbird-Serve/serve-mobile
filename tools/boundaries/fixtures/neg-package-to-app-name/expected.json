@@ -1,0 +1,9 @@
+{
+  "description": "A shared package declares an application dependency.",
+  "violations": [
+    {
+      "rule": "package-to-app",
+      "file": "packages/ui/package.json"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "serve-mobile",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The open-source mobile ecosystem for SERVE.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.3.0 <25",
+    "npm": ">=11.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:serve": "npm run start -w @serve/app-serve -- --go --lan",
+    "android:serve": "npm run android -w @serve/app-serve",
+    "ios:serve": "npm run ios -w @serve/app-serve",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "check:boundaries": "node tools/boundaries/check.mjs && node tools/boundaries/verify-fixtures.mjs",
+    "bundle:serve": "npm run bundle:android -w @serve/app-serve",
+    "doctor:serve": "node tools/run-expo-doctor.mjs apps/serve",
+    "validate": "npm run lint && npm run format:check && npm run typecheck && npm run check:boundaries"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
+    "expo-doctor": "1.21.9",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

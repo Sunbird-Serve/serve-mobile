@@ -1,0 +1,9 @@
+{
+  "description": "The Hub imports SERVE (mirror direction).",
+  "violations": [
+    {
+      "rule": "app-isolation",
+      "file": "apps/serve-hub/src/a.ts"
+    }
+  ]
+}

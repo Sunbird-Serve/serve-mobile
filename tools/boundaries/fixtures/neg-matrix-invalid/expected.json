@@ -1,0 +1,17 @@
+{
+  "description": "The matrix has a self-edge, an unknown package and a cycle.",
+  "violations": [
+    {
+      "rule": "invalid-matrix",
+      "file": "boundaries.config.json"
+    },
+    {
+      "rule": "invalid-matrix",
+      "file": "boundaries.config.json"
+    },
+    {
+      "rule": "invalid-matrix",
+      "file": "boundaries.config.json"
+    }
+  ]
+}

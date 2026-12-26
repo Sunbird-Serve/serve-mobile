@@ -1,0 +1,9 @@
+{
+  "description": "A shared package imports application code by relative path.",
+  "violations": [
+    {
+      "rule": "package-to-app",
+      "file": "packages/ui/src/index.ts"
+    }
+  ]
+}

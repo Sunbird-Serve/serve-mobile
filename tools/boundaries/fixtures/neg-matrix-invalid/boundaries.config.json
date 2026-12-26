@@ -1,0 +1,15 @@
+{
+  "appPackagePrefix": "@serve/app-",
+  "packages": {
+    "@serve/a": [
+      "@serve/a",
+      "@serve/missing"
+    ],
+    "@serve/b": [
+      "@serve/c"
+    ],
+    "@serve/c": [
+      "@serve/b"
+    ]
+  }
+}

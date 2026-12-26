@@ -1,0 +1,13 @@
+{
+  "description": "Lower-level @serve/types depends on higher-level @serve/ui.",
+  "violations": [
+    {
+      "rule": "dependency-direction",
+      "file": "packages/types/package.json"
+    },
+    {
+      "rule": "dependency-direction",
+      "file": "packages/types/src/index.ts"
+    }
+  ]
+}

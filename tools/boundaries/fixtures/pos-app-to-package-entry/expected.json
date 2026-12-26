@@ -1,0 +1,4 @@
+{
+  "description": "App imports shared packages through their exact package names.",
+  "violations": []
+}
