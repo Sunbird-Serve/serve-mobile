@@ -80,7 +80,9 @@ out
 
 # Nuxt.js build / generate output
 .nuxt
-dist
+# Keep this anchored. A bare `dist` also ignores source folders named dist, such as the
+# boundary fixture in tools/boundaries/fixtures/neg-skipped-dir-names.
+/dist
 .output
 
 # NitroJS
@@ -162,6 +164,7 @@ expo-env.d.ts
 apps/*/ios/
 apps/*/android/
 apps/*/dist/
+packages/*/dist/
 apps/*/web-build/
 *.jks
 *.keystore
