@@ -1,0 +1,9 @@
+{
+  "description": "SERVE imports the Hub by relative path.",
+  "violations": [
+    {
+      "rule": "app-isolation",
+      "file": "apps/serve/src/a.ts"
+    }
+  ]
+}

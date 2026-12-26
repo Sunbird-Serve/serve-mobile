@@ -1,0 +1,9 @@
+{
+  "description": "App imports a workspace package that package.json does not declare.",
+  "violations": [
+    {
+      "rule": "undeclared-dependency",
+      "file": "apps/serve/src/a.ts"
+    }
+  ]
+}

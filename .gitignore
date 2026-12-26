@@ -155,3 +155,19 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# --- SERVE Mobile: Expo / React Native ---
+.expo/
+expo-env.d.ts
+apps/*/ios/
+apps/*/android/
+apps/*/dist/
+apps/*/web-build/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.DS_Store
+Thumbs.db

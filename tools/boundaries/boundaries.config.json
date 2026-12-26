@@ -1,0 +1,11 @@
+{
+  "appPackagePrefix": "@serve/app-",
+  "packages": {
+    "@serve/types": [],
+    "@serve/utils": ["@serve/types"],
+    "@serve/theme": ["@serve/types"],
+    "@serve/ui": ["@serve/types", "@serve/utils", "@serve/theme"],
+    "@serve/api-client": ["@serve/types", "@serve/utils"],
+    "@serve/auth": ["@serve/types", "@serve/utils"]
+  }
+}

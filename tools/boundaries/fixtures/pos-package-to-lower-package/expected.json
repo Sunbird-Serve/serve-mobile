@@ -1,0 +1,4 @@
+{
+  "description": "A package imports an allowed lower-level package through its exact name.",
+  "violations": []
+}

@@ -1,0 +1,9 @@
+{
+  "description": "App reaches into package internals by relative path.",
+  "violations": [
+    {
+      "rule": "deep-import",
+      "file": "apps/serve/src/a.ts"
+    }
+  ]
+}

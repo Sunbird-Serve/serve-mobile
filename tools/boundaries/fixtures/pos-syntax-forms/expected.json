@@ -1,0 +1,4 @@
+{
+  "description": "Every import syntax form is accepted when it targets an allowed public entry.",
+  "violations": []
+}

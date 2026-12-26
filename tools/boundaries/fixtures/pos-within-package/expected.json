@@ -1,0 +1,4 @@
+{
+  "description": "Relative imports stay inside one package.",
+  "violations": []
+}

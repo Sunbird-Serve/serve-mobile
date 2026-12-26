@@ -1,0 +1,13 @@
+{
+  "description": "SERVE declares and imports the Hub as a package.",
+  "violations": [
+    {
+      "rule": "app-isolation",
+      "file": "apps/serve/package.json"
+    },
+    {
+      "rule": "app-isolation",
+      "file": "apps/serve/src/a.ts"
+    }
+  ]
+}

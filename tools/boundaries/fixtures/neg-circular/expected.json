@@ -1,0 +1,17 @@
+{
+  "description": "Two packages depend on each other. ui to utils is allowed, utils to ui is not, so the cycle is reported together with the direction violation.",
+  "violations": [
+    {
+      "rule": "circular-dependency",
+      "file": "packages/ui/package.json"
+    },
+    {
+      "rule": "dependency-direction",
+      "file": "packages/utils/package.json"
+    },
+    {
+      "rule": "dependency-direction",
+      "file": "packages/utils/src/index.ts"
+    }
+  ]
+}

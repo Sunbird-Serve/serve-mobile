@@ -1,0 +1,9 @@
+{
+  "name": "@serve/utils",
+  "version": "0.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "@serve/ui": "*"
+  }
+}

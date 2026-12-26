@@ -1,0 +1,4 @@
+{
+  "description": "Relative imports and the app alias stay inside the app.",
+  "violations": []
+}

@@ -1,0 +1,7 @@
+{
+  "description": "require.resolve with a literal is checked like require. require.context loads a whole folder, so it is reported as unsupported.",
+  "violations": [
+    { "rule": "unsupported-import", "file": "apps/serve/src/context.ts" },
+    { "rule": "app-isolation", "file": "apps/serve/src/resolve.ts" }
+  ]
+}
