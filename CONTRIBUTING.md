@@ -42,16 +42,17 @@ docs(repo): explain boundary rules
 
 - A maintainer reviews every pull request. Expect questions and requested changes. They are about the code, not about you.
 - Reviewers check correctness, readability, tests where logic exists, accessibility of visible changes, and the architecture rules below.
+- Screens use the shared design system. See [docs/design-system.md](docs/design-system.md). Visual changes follow the approved prototype in [docs/design/](docs/design/README.md).
 - Respond to comments with a change or a reason. Mark threads resolved only when addressed.
 - Small, focused pull requests are reviewed faster.
 
 ## Required checks
 
-| Check                  | When                                                          |
-| ---------------------- | ------------------------------------------------------------- |
-| `npm run validate`     | Always. It runs lint, format check, type check and boundaries |
-| `npm run bundle:serve` | Changes to `apps/serve`, dependencies or Expo configuration   |
-| `npm run doctor:serve` | Changes to dependencies or Expo configuration                 |
+| Check                  | When                                                                 |
+| ---------------------- | -------------------------------------------------------------------- |
+| `npm run validate`     | Always. It runs lint, format check, type check, boundaries and tests |
+| `npm run bundle:serve` | Changes to `apps/serve`, dependencies or Expo configuration          |
+| `npm run doctor:serve` | Changes to dependencies or Expo configuration                        |
 
 `npm run format` fixes formatting. CI runs the same checks on Ubuntu, and `npm run validate` on Windows.
 
@@ -84,7 +85,7 @@ The full rules are in [docs/architecture.md](docs/architecture.md). In short:
 Shared code is added only when at least two applications need it, or one clearly will. Otherwise keep it in the application.
 
 1. Open an issue or spec that names the package and its responsibility.
-2. Use one of the placeholder folders in `packages/`, or propose a new one with a matrix change.
+2. Use one of the placeholder folders in `packages/` (`auth`, `api-client`, `types`, `utils`), or propose a new one with a matrix change. `theme` and `ui` are already active.
 3. Add `package.json` (`@serve/<name>`, `private: true`, a single entry point) and the code under `src/`, and declare the dependencies the matrix allows.
 4. The `packages/*` workspace glob picks the package up automatically. Declare it as a dependency in each consumer's `package.json` (for example `"@serve/ui": "*"`), then run `npm install`.
 5. Run `npm run validate`. Update the package README and, if the matrix changed, `docs/architecture.md`.

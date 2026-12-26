@@ -49,6 +49,9 @@ jobs:
       - name: Check architectural boundaries
         run: npm run check:boundaries
 
+      - name: Unit and component tests
+        run: npm run test
+
       # Retries only on known network errors (tools/run-expo-doctor.mjs). Other failures fail at once.
       - name: Expo Doctor (SERVE)
         run: npm run doctor:serve

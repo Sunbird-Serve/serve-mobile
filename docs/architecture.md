@@ -4,18 +4,18 @@ This document separates what **exists today** from the **target architecture**. 
 
 ## Current implementation and target
 
-| Area                                                  | Today                                                                  | Target                                                    |
-| ----------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------- |
-| SERVE volunteer app (`apps/serve`)                    | Implemented as a foundation: Expo Router app with a placeholder screen | Volunteer features, added through approved specs          |
-| SERVE Hub app (`apps/serve-hub`)                      | Not started (README only)                                              | Separate Expo application                                 |
-| Shared packages (`packages/*`)                        | Not implemented (README only, no `package.json`)                       | `types`, `utils`, `theme`, `ui`, `api-client`, `auth`     |
-| Authentication (Keycloak)                             | Not implemented                                                        | `@serve/auth`, using the existing SERVE identity provider |
-| SERVE backend integration                             | Not implemented                                                        | `@serve/api-client`, once API contracts are agreed        |
-| Boundary enforcement, lint, type check, CI definition | Implemented (CI configured, not yet run on GitHub)                     | Same, extended per application                            |
+| Area                                                  | Today                                                                                                                                                      | Target                                                    |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| SERVE volunteer app (`apps/serve`)                    | Welcome screen, guest exploration with sample data, sign-in entry screens, and the signed-in navigation shell (placeholders behind an authentication gate) | Volunteer features, added through approved specs          |
+| SERVE Hub app (`apps/serve-hub`)                      | Not started (README only)                                                                                                                                  | Separate Expo application                                 |
+| Shared packages (`packages/*`)                        | `@serve/theme` and `@serve/ui` implemented. `auth`, `api-client`, `types`, `utils` README only                                                             | `types`, `utils`, `theme`, `ui`, `api-client`, `auth`     |
+| Authentication (Keycloak)                             | Not implemented                                                                                                                                            | `@serve/auth`, using the existing SERVE identity provider |
+| SERVE backend integration                             | Not implemented                                                                                                                                            | `@serve/api-client`, once API contracts are agreed        |
+| Boundary enforcement, lint, type check, CI definition | Implemented (CI configured, not yet run on GitHub)                                                                                                         | Same, extended per application                            |
 
 ## Diagram
 
-Solid boxes exist today. Dashed boxes are planned and have only a README. Arrows show allowed "may depend on" directions from `tools/boundaries/boundaries.config.json`.
+Solid boxes exist today (`apps/serve`, `@serve/theme`, `@serve/ui`, the checker). Dashed boxes are planned and have only a README. Arrows show allowed "may depend on" directions from `tools/boundaries/boundaries.config.json`.
 
 ```mermaid
 flowchart TD
@@ -24,7 +24,7 @@ flowchart TD
       serve["apps/serve<br/>SERVE volunteer app"]
       hub["apps/serve-hub<br/>SERVE Hub app (not started)"]
     end
-    subgraph pkgs["Shared packages (planned, README only)"]
+    subgraph pkgs["Shared packages"]
       ui["@serve/ui"]
       apiclient["@serve/api-client"]
       auth["@serve/auth"]
@@ -54,7 +54,7 @@ flowchart TD
   auth -. "planned" .-> keycloak
 
   classDef planned stroke-dasharray: 5 5
-  class hub,ui,apiclient,auth,theme,utils,types,backend,keycloak planned
+  class hub,apiclient,auth,utils,types,backend,keycloak planned
 ```
 
 The two applications never depend on each other. `@serve/api-client` and `@serve/auth` do not depend on each other. The application connects them at startup (see below).
@@ -63,7 +63,19 @@ The two applications never depend on each other. `@serve/api-client` and `@serve
 
 One Git repository, one npm workspaces setup (`apps/*`, `packages/*`), and one lockfile at the root. Plain npm scripts are used. There is no build orchestrator, and no custom Metro or Babel configuration, because Expo configures Metro for monorepos.
 
-Only `apps/serve` is an active workspace. Folders without a `package.json` are not workspaces, so the placeholders cost nothing.
+The active workspaces are `apps/serve`, `packages/theme` and `packages/ui`. Folders without a `package.json` are not workspaces, so the placeholders cost nothing.
+
+### SERVE app routes
+
+Expo Router route groups in `apps/serve/src/app`:
+
+| Group      | Routes                                                                                                                                | Access                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `(public)` | `/` (welcome), `/explore`, `/explore/[id]`                                                                                            | Anyone                                                                     |
+| `(auth)`   | `/sign-in`, `/sign-up`                                                                                                                | Anyone. Entry screens only. Live sign-in is GitHub issue #7                |
+| `(app)`    | Tabs `/home`, `/discover`, `/sessions`, `/deliver`, `/more`, and `/profile`, `/notifications`, `/assistant`, `/coming-soon/[feature]` | Behind the gate in `(app)/_layout.tsx`. Redirects to `/` without a session |
+
+The gate reads `useSession()` from `features/auth/session.ts`. No session can be created today. A development-only preview (`__DEV__` plus `EXPO_PUBLIC_SERVE_DEV_PREVIEW=true`) shows the signed-in layout with a banner, and is removed from production bundles. GitHub issue #7 replaces `useSession` with real Keycloak sessions without changing the layouts.
 
 ## Application isolation
 
@@ -105,7 +117,7 @@ Principles:
 
 ## Boundary enforcement
 
-Three layers, all part of `npm run validate`:
+Three layers, all part of `npm run validate` (which also runs the tests):
 
 1. **ESLint** (`no-restricted-imports` in `eslint.config.js`) gives early feedback in the editor for deep imports and cross-application imports.
 2. **Boundary checker** (`tools/boundaries/check.mjs`, run by `npm run check:boundaries`) is the authoritative check. It parses every source file and collects static imports, re-exports, type-only imports, `import type`, `import x = require()`, and literal `import()`, `require()` and `require.resolve()` calls. Relative paths and TypeScript aliases are resolved with the TypeScript resolver. It rejects application-to-application imports, package-to-application imports, deep imports, disallowed package directions, undeclared workspace dependencies and package cycles. Computed `import(x)` and `require(x)` calls, and any `require.context()` call, are rejected as `unsupported-import`. Only generated folders at a workspace root (`dist`, `.expo`, `ios`, `android`) and `node_modules` are skipped. It also validates the matrix itself.
@@ -119,7 +131,7 @@ The existing SERVE backend owns business logic: identity, roles, permissions, vo
 
 - Each application has its own `app.json` version, identifiers and release process. Planned tags are per application (`serve/v…`, `serve-hub/v…`) with separate release workflows. None exist yet.
 - Shared packages are private and never published. They ship inside the applications that use them.
-- Today's CI (`.github/workflows/ci.yml`) has an Ubuntu job (lint, format, type check, boundaries, Expo Doctor, Android bundle of SERVE) and a Windows job (`npm run validate`). It is configured but has **not** been run on GitHub yet. It has no secrets, signing, deployment or store publishing.
+- Today's CI (`.github/workflows/ci.yml`) has an Ubuntu job (lint, format, type check, boundaries, tests, Expo Doctor, Android bundle of SERVE) and a Windows job (`npm run validate`). It is configured but has **not** been run on GitHub yet. It has no secrets, signing, deployment or store publishing.
 
 How future workflows validate only the affected applications:
 

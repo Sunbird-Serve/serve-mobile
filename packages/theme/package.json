@@ -1,0 +1,16 @@
+{
+  "name": "@serve/theme",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SERVE design tokens: colours, typography, spacing, radii, borders, elevation and layout.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "jest"
+  },
+  "jest": {
+    "preset": "jest-expo"
+  }
+}

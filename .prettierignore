@@ -6,3 +6,8 @@ apps/*/ios
 apps/*/android
 tools/boundaries/fixtures
 LICENSE
+# Generated from docs/design/serve-logo-vector.svg by packages/ui/scripts/generate-logo.mjs
+packages/ui/src/Logo/logoData.ts
+# Approved design artefacts. Kept exactly as supplied.
+docs/design/*.html
+docs/design/*.svg

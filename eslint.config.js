@@ -12,6 +12,14 @@ const reactNativeDeepImportPattern = {
   group: ['react-native/Libraries/**'],
   message: 'Deep imports from react-native internals are not allowed (Strict TypeScript API).',
 };
+// The CSS entry of react-native-svg pulls in css-select, css-what and domutils, which have open
+// advisories (see docs/security/dependency-audit.md). Nothing uses it. Keep it out of the bundle.
+const svgCssPattern = {
+  group: ['react-native-svg/css', 'react-native-svg/css/**', 'css-select', 'css-what', 'domutils'],
+  message:
+    'Do not use react-native-svg/css or its CSS libraries. They carry open security advisories. See docs/security/dependency-audit.md.',
+};
+
 const appPackagePattern = {
   group: ['@serve/app-*'],
   message: 'Applications must not be imported as packages.',
@@ -32,19 +40,23 @@ module.exports = defineConfig([
     rules: {
       'no-restricted-imports': [
         'error',
-        { patterns: [deepImportPattern, reactNativeDeepImportPattern] },
+        { patterns: [deepImportPattern, reactNativeDeepImportPattern, svgCssPattern] },
       ],
     },
   },
   {
     files: ['apps/serve/**/*.{ts,tsx,js,jsx}'],
     rules: {
+      // The @/ alias is declared in apps/serve/tsconfig.json. TypeScript, Metro and Jest resolve it,
+      // the import plugin does not.
+      'import/no-unresolved': ['error', { ignore: ['^@/'] }],
       'no-restricted-imports': [
         'error',
         {
           patterns: [
             deepImportPattern,
             reactNativeDeepImportPattern,
+            svgCssPattern,
             appPackagePattern,
             {
               group: ['**/serve-hub/**', '**/apps/serve-hub/**'],
@@ -64,6 +76,7 @@ module.exports = defineConfig([
           patterns: [
             deepImportPattern,
             reactNativeDeepImportPattern,
+            svgCssPattern,
             appPackagePattern,
             {
               group: ['**/apps/serve/**'],
@@ -83,6 +96,7 @@ module.exports = defineConfig([
           patterns: [
             deepImportPattern,
             reactNativeDeepImportPattern,
+            svgCssPattern,
             appPackagePattern,
             {
               group: ['**/apps/**'],
